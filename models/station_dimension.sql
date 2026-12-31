@@ -1,15 +1,18 @@
-WITH BIKE AS (
+WITH BIKE as (
 
-    select
-    START_STATION_ID as STATION_ID,
-    start_station_name AS STATION_NAME,
-    START_LAT AS START_LAT ,
-    START_LNG AS START_LNG
+select
+distinct
+START_STATION_ID as station_id,
+start_station_name as station_name,
+START_LAT as station_lat,
+START_LNG as start_station_lng
 
-    from {{ source('demo', 'bike') }}
-    where started_at != 'started_at'
+from {{ ref('stg_bike') }}
+
+where RIDE_ID != 'ride_id'
+
 )
 
 select
 *
-from bike
+from BIKE
