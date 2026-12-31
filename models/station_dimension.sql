@@ -1,5 +1,3 @@
-
-
 WITH BIKE AS (
 
     select
